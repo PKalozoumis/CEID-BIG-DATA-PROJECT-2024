@@ -3,12 +3,19 @@ from datetime import datetime, timezone
 
 import re
 
-client = MongoClient('mongodb://localhost:27017/')
+import os
+from dotenv import load_dotenv
 
-db = client['big_data_project_2024']
+load_dotenv()
 
+mongo_url = f"mongodb://{os.getenv('BIGDATA_MONGO_HOST')}:{os.getenv('BIGDATA_MONGO_PORT')}/"
+mongo_db = os.getenv("BIGDATA_MONGO_DBNAME")
+mongo_raw = os.getenv('BIGDATA_MONGO_RAW_COLLECTION')
+mongo_processed = os.getenv('BIGDATA_MONGO_PROCESSED_COLLECTION')
+
+client = MongoClient(mongo_url)
+db = client[mongo_db]
 opt = None
-
 err = False
 
 while (opt == None):
@@ -79,7 +86,7 @@ if (opt == "1"):
 
     #================================================================================
 
-    cursor = db["processed"].aggregate(query)
+    cursor = db[mongo_processed].aggregate(query)
 
     for doc in cursor:
         num_vehicles = doc["_id"]
@@ -117,7 +124,7 @@ elif (opt == "2"):
 
     #================================================================================
 
-    cursor = db["processed"].aggregate(query)
+    cursor = db[mongo_processed].aggregate(query)
 
     for doc in cursor:
         avg_speed = doc["_id"]
@@ -496,7 +503,7 @@ elif (opt == "3"):
         }
     ]
 
-    cursor = db["raw"].aggregate(query)
+    cursor = db[mongo_raw].aggregate(query)
 
     for doc in cursor:
         dista = doc["_id"]

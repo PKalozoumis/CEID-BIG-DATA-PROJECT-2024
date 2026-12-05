@@ -4,3 +4,10 @@ EXAMPLE DO NOT COMMIT.py
 out
 __pycache__
 *Zone.Identifier
+.venv
+.env
+results
+queries
+cardata.csv
+cardata.xlsx
+example.ipynb

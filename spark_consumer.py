@@ -5,25 +5,35 @@ from pyspark.sql.functions import window
 
 import sys
 
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 #==============================================================================================
 
+mongo_url = f"mongodb://{os.getenv('BIGDATA_MONGO_HOST')}:{os.getenv('BIGDATA_MONGO_PORT')}/"
+mongo_db = os.getenv('BIGDATA_MONGO_DBNAME')
+mongo_raw = os.getenv('BIGDATA_MONGO_RAW_COLLECTION')
+mongo_processed = os.getenv('BIGDATA_MONGO_PROCESSED_COLLECTION')
+kafka_url = f"{os.getenv('BIGDATA_KAFKA_HOST')}:{os.getenv('BIGDATA_KAFKA_PORT')}"
 
 def mdb_write(batch, batch_id):
     batch.write\
         .format("mongodb")\
         .mode("append")\
-        .option("spark.mongodb.connection.uri", "mongodb://localhost:27017/")\
-        .option("database", "big_data_project_2024")\
-        .option("collection", "raw")\
+        .option("spark.mongodb.connection.uri", mongo_url)\
+        .option("database", mongo_db)\
+        .option("collection", mongo_raw)\
         .save()
     
 def mdb_processed_write(batch, batch_id):
     batch.write\
         .format("mongodb")\
         .mode("append")\
-        .option("spark.mongodb.connection.uri", "mongodb://localhost:27017/")\
-        .option("database", "big_data_project_2024")\
-        .option("collection", "processed")\
+        .option("spark.mongodb.connection.uri", mongo_url)\
+        .option("database", mongo_db)\
+        .option("collection", mongo_processed)\
         .save()
     
 #==============================================================================================
@@ -32,14 +42,11 @@ spark = SparkSession.builder.appName("Traffic Data").getOrCreate()
 
 #Read from kafka stream
 #==============================================================================================
-df = spark.readStream\
+df: DataFrame = spark.readStream\
 .format("kafka")\
-.option("kafka.bootstrap.servers", "localhost:9092")\
+.option("kafka.bootstrap.servers", kafka_url)\
 .option("subscribe", "vehicle_positions")\
 .load()
-
-#Force-enable Intellisense
-assert isinstance(df, DataFrame)
 
 #Define schema for the json column
 #==============================================================================================

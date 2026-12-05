@@ -3,12 +3,18 @@ import pandas as pd
 from datetime import datetime, timedelta
 import json
 from kafka import KafkaProducer
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+kafka_url = f"{os.getenv('BIGDATA_KAFKA_HOST')}:{os.getenv('BIGDATA_KAFKA_PORT')}"
 
 if __name__ == "__main__":
 
     df = run_simulation()
 
-    producer = KafkaProducer(bootstrap_servers="localhost:9092")
+    producer = KafkaProducer(bootstrap_servers=kafka_url)
 
     start = datetime.now()
 

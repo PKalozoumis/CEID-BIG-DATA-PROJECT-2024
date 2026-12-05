@@ -1,4 +1,5 @@
 from uxsim import *
+import random
 
 def run_simulation():
 
