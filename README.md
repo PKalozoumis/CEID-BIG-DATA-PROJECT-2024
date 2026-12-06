@@ -232,7 +232,7 @@ You will be asked for the query to perform:
 ```
 What would you like to do:
 ================================================================
-1. Find link with most cars within a time period
+1. Find link with least cars within a time period
 2. Find link with greatest average speed within a time period
 3. Find longest route within a time period
 

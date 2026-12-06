@@ -20,7 +20,7 @@ err = False
 
 while (opt == None):
 
-    print("\nWhat would you like to do:\n================================================================\n1. Find link with most cars within a time period\n2. Find link with greatest average speed within a time period\n3. Find longest route within a time period\n")
+    print("\nWhat would you like to do:\n================================================================\n1. Find link with least cars within a time period\n2. Find link with greatest average speed within a time period\n3. Find longest route within a time period\n")
 
     opt = input(f"{'Your option' if not err else 'Invalid option, try again'}: ")
 
@@ -136,6 +136,9 @@ elif (opt == "2"):
 #=======================================================================================================================================
 
 elif (opt == "3"):
+
+    #I don't think this is what they meant by big data...
+
     query = [
         #Group by the vehicle
         #Goal is find the distance each vehicle has driven within the time window, along with the actual path it traversed
