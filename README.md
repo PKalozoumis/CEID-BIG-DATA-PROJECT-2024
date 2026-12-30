@@ -43,7 +43,7 @@ This project is about developing a data streaming and processing pipeline using 
 
 First, clone this repository and enter the directory:
 ```shell
-git clone git@github.com:PKalozoumis/CEID-BIG-DATA-PROJECT-2024.git
+git clone https://github.com/PKalozoumis/CEID-BIG-DATA-PROJECT-2024.git
 
 cd CEID-BIG-DATA-PROJECT-2024
 ```
